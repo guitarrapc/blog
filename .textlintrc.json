@@ -33,6 +33,6 @@
         "max": 300
       }
     },
-    "spellcheck-tech-word": true
+    "spellcheck-tech-word": false
   }
 }
