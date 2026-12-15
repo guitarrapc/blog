@@ -59,7 +59,7 @@ jobs:
           git remote set-url origin "https://github-actions:${GITHUB_TOKEN}@github.com/${{ github.repository }}"
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ $(git diff) -eq 0 ]]; then
+          if git diff --quiet; then
             exit 0
           fi
 
@@ -69,3 +69,5 @@ jobs:
 
           revision=$(git rev-parse HEAD)
           echo "REVISION=$revision" >> $GITHUB_OUTPUT
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

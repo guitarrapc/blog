@@ -11,5 +11,7 @@ jobs:
       contents: write
     #uses: hatena/hatenablog-workflows/.github/workflows/push-draft.yaml@v1
     uses: ./.github/workflows/_push-draft.yaml
+    permissions:
+      contents: write
     secrets:
       OWNER_API_KEY: ${{ secrets.OWNER_API_KEY }}
