@@ -10,6 +10,8 @@ on:
 
 jobs:
   push-when-publishing-from-draft:
+    permissions:
+      contents: write
     # uses: hatena/hatenablog-workflows/.github/workflows/push-when-publishing-from-draft.yaml@v1
     uses: ./.github/workflows/_push-when-publishing-from-draft.yaml
     with:
