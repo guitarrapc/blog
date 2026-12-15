@@ -7,6 +7,8 @@ on:
 
 jobs:
   push-draft:
+    permissions:
+      contents: write
     #uses: hatena/hatenablog-workflows/.github/workflows/push-draft.yaml@v1
     uses: ./.github/workflows/_push-draft.yaml
     secrets:
