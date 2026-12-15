@@ -13,6 +13,8 @@ jobs:
   upload-image:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: write
     outputs:
       revision: ${{ steps.commit-and-push.outputs.revision }}
     steps:
@@ -51,6 +53,8 @@ jobs:
           OWNER_API_KEY: ${{ secrets.OWNER_API_KEY }}
       - name: commit & push
         id: commit-and-push
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           git remote set-url origin "https://github-actions:${GITHUB_TOKEN}@github.com/${{ github.repository }}"
           git config user.name  "github-actions[bot]"
